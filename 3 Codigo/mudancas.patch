@@ -1,0 +1,136 @@
+diff --git a/public/app.js b/public/app.js
+index a4048a4..b51fd47 100644
+--- a/public/app.js
++++ b/public/app.js
+@@ -172,11 +172,25 @@ function desenharRanking() {
+     ? campeoes.map((m) => el('div', {}, el('b', { textContent: mesPorExtenso(m.mes) }), ...m.podio.map((p) => el('span', { className: 'm' + p.pos }, el('i', { textContent: p.pos + 'º' }), `${p.nome} · ${p.xp.toLocaleString('pt-BR')} XP`))))
+     : [el('p', { className: 'nota', textContent: 'Os primeiros campeões aparecem aqui quando o mês virar.' })]));
+ }
++// Cartão de sala: ele inteiro é o botão. O valor é em fichas, então vai a ficha do Cai Dentro no lugar de cifrão.
++function bilhete(s, m, minha, gente, falta) {
++  const b = el('button', { className: 'bilhete' + (minha || (gente && !E?.fila) ? ' chama' : ''), disabled: !minha && (!!E?.fila || falta), onclick: () => (minha ? performance.now() - filaDesde > 700 && pedir('cancelar') : /* clique duplo não entra e sai */ comConta(() => pedir('mesa', { modo: m, entrada: s.entrada }))) });
++  b.title = `${s.nome}: você paga ${fichas(s.custo)}, se ganhar leva ${fichas(s.premio)} e +${s.xp} XP`;
++  b.setAttribute('aria-label', minha ? `Sair da fila da sala ${s.nome}` : `${gente ? 'Jogar agora' : 'Entrar'} na sala ${s.nome}, entrada ${fichas(s.entrada)}, taxa ${fichas(s.taxa)}`);
++  const pe = el('span', { className: 'b-pe' });
++  if (minha) { const t = el('span'); t.dataset.fila = ''; pe.append('Na fila ', t, ' · Sair'); }
++  else if (gente) pe.append(E?.fila || falta ? '1 esperando' : '1 esperando · Jogar');
++  else if (falta) pe.append('Faltam fichas');
++  else pe.dataset.sala = `${m}:${s.entrada}`;
++  b.append(el('span', { className: 'b-face' }, el('span', { className: 'b-cor' }), familiaDe(m) === 'truco' ? icone('par') : el('img', { src: '/img/sala-tacos.webp', alt: '', width: 600, height: 504 }),
++    el('span', { className: 'b-texto' }, el('small', { textContent: 'Entrada' }), el('strong', {}, el('img', { src: '/img/ficha.webp', alt: '', width: 160, height: 160 }), el('b', { textContent: fichas(s.entrada) })), el('span', { textContent: `Taxa ${fichas(s.taxa)}` })), pe));
++  return b;
++}
+ function desenharMesas(m) {
+   const f = familiaDe(m), lista = (E ?? P).mesas;
+   $('familia').textContent = f === 'truco' ? 'Truco' : 'Sinuca';
+   $('titulo-mesas').textContent = NOME[m];
+-  $('faixa').className = 'faixa m-' + m; $('faixa-vivo').dataset.vivo = m;
++  if (!$('faixa-leque').src.includes(m)) $('faixa-leque').src = `/img/leque-${m}.webp`; $('faixa-vivo').dataset.vivo = m;
+   $('modos').replaceChildren(...FAMILIA[f].map((x) => { const b = el('button', { textContent: NOME[x].replace(/^(Truco|Sinuca)( —)? /, ''), className: x === m ? 'ativo' : '', onclick: () => irPara(x) }); b.setAttribute('aria-pressed', x === m); return b; }));
+   $('treinar').disabled = !!E?.fila;
+   // A página é redesenhada a cada novidade; os cards só mudam quando algo neles muda.
+@@ -185,26 +199,13 @@ function desenharMesas(m) {
+   mesasNaTela = chave;
+   const faixas = [...new Set(lista.map((s) => s.faixa))], tem = (s) => (E?.fila?.modo === m && E.fila.entrada === s.entrada) || salas()[`${m}:${s.entrada}`];
+   $('niveis').replaceChildren(...['', ...faixas].map((x) => { const b = el('button', { className: x === nivel ? 'ativo' : '', textContent: x || 'Todas', onclick: () => { nivel = x; desenharMesas(m); } }); b.setAttribute('aria-pressed', x === nivel); return b; }));
+-  const mostra = lista.filter((s) => !nivel || s.faixa === nivel), quentes = mostra.filter(tem);
+-  const grupo = (titulo, resto, ss, classe = '') => el('section', { className: classe }, el('h2', {}, titulo, el('small', { textContent: resto })), el('div', { className: 'mesas' }, ...ss.map(card)));
+-  const card = (s) => {
+-    const minha = E?.fila?.modo === m && E.fila.entrada === s.entrada, gente = !minha && tem(s), falta = !!E && !E.fila && E.eu.saldo < s.custo;
+-    const b = minha ? el('button', { className: 'claro', textContent: 'Sair da fila', onclick: () => pedir('cancelar') }) : el('button', { className: 'forte', textContent: gente ? 'Jogar' : 'Entrar', disabled: !!E?.fila || falta, onclick: () => comConta(() => pedir('mesa', { modo: m, entrada: s.entrada })) });
+-    if (!minha) b.setAttribute('aria-label', `${gente ? 'Jogar agora' : 'Entrar'} na sala ${s.nome}, entrada ${fichas(s.entrada)}`);
+-    const par = (t, v) => el('div', {}, el('span', { textContent: t }), el('b', { textContent: v }));
+-    const estado = el('em', { className: minha || gente ? 'cheia' : falta ? 'falta' : '' }, minha ? 'Na fila ' : gente ? '1 esperando' : falta ? 'Faltam fichas' : '');
+-    const vivo = el('span'); vivo.dataset.sala = `${m}:${s.entrada}`;
+-    if (minha) { const t = el('span'); t.dataset.fila = ''; estado.append(t); }
+-    estado.append(vivo);
+-    return el('article', { className: `mesa s${s.n} f${faixas.indexOf(s.faixa) + 1}${minha || gente ? ' quente' : ''}` },
+-      el('div', { className: 'cima' }, el('h3', { textContent: s.nome }), el('span', { textContent: 'Entrada' }), el('b', { textContent: fichas(s.entrada) }), icone('s' + s.n)),
+-      el('div', { className: 'pares' }, par('Você paga', fichas(s.custo)), par('Se ganhar', fichas(s.premio)), par('XP', '+' + s.xp)),
+-      el('div', { className: 'pe' }, estado, b));
+-  };
+-  $('mesas').replaceChildren(
+-    ...(quentes.length ? [quentes.some((s) => salas()[`${m}:${s.entrada}`] && !(E?.fila?.modo === m && E.fila.entrada === s.entrada)) ? grupo('Tem gente esperando', 'Entre e jogue na hora', quentes, 'g-quente') : grupo('Você está na fila', 'Começa quando alguém entrar', quentes, 'g-quente')] : []),
+-    ...faixas.map((f) => [f, mostra.filter((s) => s.faixa === f)]).filter(([, ss]) => ss.some((s) => !tem(s))).map(([f, ss]) => grupo(f, `de ${fichas(ss[0].entrada)} a ${fichas(ss.at(-1).entrada)} fichas`, ss.filter((s) => !tem(s)), 'g' + (faixas.indexOf(f) + 1))));
+-  relogioDaFila();
++  const mostra = lista.filter((s) => !nivel || s.faixa === nivel);
++  // Cada sala fica sempre no mesmo lugar: a que tem gente esperando só acende.
++  $('mesas').replaceChildren(...faixas.map((x) => [x, mostra.filter((s) => s.faixa === x)]).filter(([, ss]) => ss.length).map(([x, ss]) => el('section', { className: `g2 cor${faixas.indexOf(x) + 1}` }, el('h2', { textContent: x }), el('div', { className: 'mesas' }, ...ss.map((s) => {
++    const minha = E?.fila?.modo === m && E.fila.entrada === s.entrada;
++    return bilhete(s, m, minha, !minha && !!tem(s), !!E && !E.fila && E.eu.saldo < s.custo);
++  })))));
++  relogioDaFila(); pintarVivos();
+ }
+ 
+ const bolinha = (j, id, extra = '') => { const n = el('span', { className: 'bolinha ' + extra }), c = corDaBola(j.modo, id); n.style.background = c.lista ? `linear-gradient(#fffdf6 24%,${c.cor} 24% 76%,#fffdf6 76%)` : `radial-gradient(circle at 35% 28%,#fff9,transparent 38%),${c.cor}`; return n; };
+diff --git a/public/estilo.css b/public/estilo.css
+index 45c5065..f4c2f66 100644
+--- a/public/estilo.css
++++ b/public/estilo.css
+@@ -427,3 +427,31 @@ html.girada #aviso-conta{left:30px}
+ .volta,.doc-texto p a,#e-aceite a,.olho,.pe-site nav a:hover,.pe-site nav button:hover,.doc-indice button:hover{color:var(--azul)}
+ .niveis .ativo,.am-selo,.am-linha em{background:#0730b5;border-color:#0730b5;color:#fff}
+ .time.ele{box-shadow:inset 0 -3px 0 #0730b5}[data-tema=escuro] :focus-visible{outline-color:#8ea6ff}
++/* Salas: cartão branco com a ponta laranja */
++.bilhete{--base:#d94a00;--base2:#a93600;container-type:inline-size;display:block;width:100%;padding:0;border:0;border-radius:20px;background:none;color:var(--tinta);text-align:left;transition:transform .15s,filter .15s}
++.b-face{position:relative;display:block;height:clamp(128px,35cqw,164px);margin-bottom:10px;border-radius:20px;overflow:hidden;background:linear-gradient(#fff,#f7f6f8)}
++.bilhete{position:relative}.bilhete::before{content:"";position:absolute;inset:10px 0 0;border-radius:20px;background:linear-gradient(var(--base) 60%,var(--base2));box-shadow:0 5px 12px #0000002e}
++.b-cor{position:absolute;inset:0;background:linear-gradient(160deg,var(--c1,#ff7414),var(--c2,#f75f00));clip-path:polygon(67% 0,100% 0,100% 100%,46% 100%)}
++.b-face>:is(svg,img){position:absolute;right:6%;top:7%;width:auto;height:72%;aspect-ratio:150/126;filter:drop-shadow(0 4px 5px #0000004d);transition:transform .2s}
++.b-texto{position:absolute;left:6.5%;top:50%;transform:translateY(-50%);display:grid;justify-items:start;font-weight:600;font-size:clamp(15px,4.500cqw,19px);line-height:1.2}
++.bilhete .b-texto small{color:var(--tinta);font-size:clamp(15px,4.700cqw,20px);font-weight:800;text-transform:uppercase}
++.b-texto strong{display:flex;align-items:center;gap:7px;color:#b87a12;white-space:nowrap;line-height:1.12}.b-texto strong img{width:clamp(18px,5.2cqw,23px);height:auto;flex:none}
++.b-texto strong b{font-size:clamp(38px,12.5cqw,56px);font-weight:900;letter-spacing:-.03em;padding-right:.05em;background:linear-gradient(100deg,#a9690a,#d39a2c 55%,#a9690a);-webkit-background-clip:text;background-clip:text;color:transparent}
++.b-pe{position:absolute;right:5%;bottom:6px;color:#fff;font-size:14px;font-weight:700;line-height:1.35;white-space:nowrap;text-shadow:0 1px 2px #0007}
++.bilhete:hover:not(:disabled){transform:translateY(-3px)}.bilhete:hover:not(:disabled) .b-face>:is(svg,img){transform:rotate(-4deg) scale(1.05)}.bilhete:active:not(:disabled){transform:translateY(3px)}
++.bilhete:disabled{opacity:.62}.chama{outline:3px solid var(--laranja);outline-offset:3px;animation:chama 1.300s infinite alternate}@keyframes chama{to{outline-color:#f7660055}}
++.chama .b-pe{background:#fff;color:#b23f00;text-shadow:none;border-radius:20px;padding:3px 12px;font-weight:800;box-shadow:0 2px 6px #0003}
++[data-tema=escuro] .b-face{background:linear-gradient(#24262e,#1a1c22)}[data-tema=escuro] .b-texto strong{color:#e2ac45}[data-tema=escuro] .b-texto strong b{background-image:linear-gradient(100deg,#d99a2b,#ffd98a 55%,#d99a2b)}
++@media(prefers-reduced-motion:reduce){.chama{animation:none}.bilhete,.b-face>:is(svg,img){transition:none}}
++@container(max-width:300px){.b-texto{font-size:14px}.bilhete .b-texto small{font-size:14px}.b-texto strong{gap:4px}.b-texto strong img{width:16px}.b-texto strong b{font-size:28px}.b-face>:is(svg,img){height:56%;right:4%;top:12%}.b-pe{font-size:13px}}
++/* a aba Amigos fica na margem, sem cobrir os cartões das salas */
++@media(min-width:761px){body:has(#aba-amigos:not([hidden])) .valores{padding-inline:max(56px,calc(50vw - 730px))}}
++/* faixa de cima das salas: preto e laranja da marca, com cartas ou bolas */
++.faixa-salas{overflow:hidden;isolation:isolate;min-height:168px;background:linear-gradient(100deg,#0f1117,#1d202a)}
++.faixa-salas::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(160deg,#ff8126,#f75f00 55%,#d94a00);clip-path:polygon(calc(100% - 430px) 0,100% 0,100% 100%,calc(100% - 520px) 100%)}
++.faixa-salas h1{font-size:44px}.faixa-salas p{font-size:17px;color:#e3e5ee}.faixa-salas .vivo{justify-self:start;background:#ffffff24}
++.leque{position:absolute;z-index:-1;right:6px;bottom:-48px;width:auto;height:212px}
++@media(min-width:761px) and (max-width:960px){.faixa-salas{min-height:144px}.faixa-salas h1{font-size:36px}.faixa-salas::after{clip-path:polygon(calc(100% - 310px) 0,100% 0,100% 100%,calc(100% - 385px) 100%)}.leque{height:160px;right:-4px;bottom:-32px}}
++@media(max-width:760px){.faixa-salas{min-height:122px}.faixa-salas h1{font-size:23px}.faixa-salas p{font-size:14px}.faixa-salas::after{clip-path:polygon(66% 0,100% 0,100% 100%,52% 100%)}.leque{height:96px;right:-38px;bottom:-14px}}
++/* uma cor por faixa de sala: Iniciante cinza, Intermediária laranja, Alta vermelha, Lendária dourada */
++.cor1{--c1:#76808c;--c2:#636c78}.cor3{--c1:#d42f3b;--c2:#b91f2c}.cor4{--c1:#e2b03e;--c2:#b57f1c}.cor4 .b-pe{color:#2a1a00;text-shadow:none}
+diff --git a/public/index.html b/public/index.html
+index fb922ed..7de0258 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -10,7 +10,7 @@
+ </head>
+ <body>
+ <svg hidden aria-hidden="true">
+-  <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.500V20h-5v-6H9v6H4z"/></symbol>
++  <symbol id="i-par" viewBox="0 0 150 126"><g stroke="none"><g transform="rotate(17 105 60)"><rect x="75" y="13" width="62" height="92" rx="9" fill="#d3c8bd"/><rect x="75" y="10" width="62" height="92" rx="9" fill="#f6f1ec"/><g fill="#13151d" transform="translate(91 40) scale(1.450)"><circle cx="12" cy="7" r="4.8"/><circle cx="6.7" cy="14" r="4.8"/><circle cx="17.3" cy="14" r="4.8"/><path d="M10.4 11h3.2c0 5 .8 8.300 2.900 11H7.500c2.100-2.700 2.900-6 2.900-11z"/></g></g><g transform="rotate(-19 50 63)"><rect x="17" y="19" width="72" height="99" rx="10" fill="#00000030"/><rect x="13" y="16" width="72" height="99" rx="10" fill="#d9cfc5"/><rect x="13" y="12" width="72" height="99" rx="10" fill="#fff"/><path fill="#f7560a" transform="translate(28 40) scale(1.750)" d="M12 21C5 15 2 11.5 2 7.6 2 4.6 4.3 2.5 7 2.5c2 0 3.9 1.1 5 3 1.1-1.9 3-3 5-3 2.7 0 5 2.1 5 5.1 0 3.9-3 7.4-10 13.4z"/></g></g></symbol><symbol id="i-inicio" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.500V20h-5v-6H9v6H4z"/></symbol>
+   <symbol id="i-truco" viewBox="0 0 24 24"><path d="m9.500 6.500 9.300 1.200a1.500 1.500 0 0 1 1.300 1.700l-1.200 9.200a1.500 1.500 0 0 1-1.700 1.300l-6.300-.8a1.500 1.500 0 0 1-1.300-1.700zM9 9.500 7.800 5.200 14 4.500l.3 2.500M7.500 17.500 5 18 2.500 7l5.500-1.300"/></symbol>
+   <symbol id="i-sinuca" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10.200" r="1.700"/><circle cx="12" cy="14" r="2.100"/></symbol>
+   <symbol id="i-ranking" viewBox="0 0 24 24"><path d="M4 11h4v9H4zM10 4h4v16h-4zM16 8h4v12h-4z"/></symbol>
+@@ -80,7 +80,7 @@
+ 
+   <main id="p-valores" class="corpo valores" hidden>
+     <a href="#inicio" class="volta">‹ Início / <span id="familia"></span></a>
+-    <section class="faixa" id="faixa"><h1 id="titulo-mesas"></h1><p>Escolha o valor da sala</p><span id="faixa-vivo" class="vivo"></span></section>
++    <section class="faixa faixa-salas" id="faixa"><h1 id="titulo-mesas"></h1><p>Escolha o valor da sala</p><span id="faixa-vivo" class="vivo"></span><img id="faixa-leque" class="leque" alt="" width="1380" height="640"></section>
+     <div class="filtros"><div id="modos" class="modos" role="group" aria-label="Modalidade"></div><div class="acoes"><button id="treinar" class="claro">Treinar com o robô, de graça</button><button class="claro" data-regras>Ver as regras</button></div></div>
+     <div id="niveis" class="niveis" role="group" aria-label="Filtrar salas por faixa"></div>
+     <div id="mesas" class="grupos"></div>
+diff --git a/src/servidor.js b/src/servidor.js
+index e5c728a..cba2be1 100644
+--- a/src/servidor.js
++++ b/src/servidor.js
+@@ -20,7 +20,7 @@ const ARQUIVOS = {
+   '/': ['index.html', 'text/html'], '/app.js': ['app.js', 'text/javascript'], '/tema.js': ['tema.js', 'text/javascript'], '/giro.js': ['giro.js', 'text/javascript'], '/avatar.js': ['avatar.js', 'text/javascript'], '/conta.js': ['conta.js', 'text/javascript'], '/amigos.js': ['amigos.js', 'text/javascript'], '/admin.js': ['admin.js', 'text/javascript'], '/torneios.js': ['torneios.js', 'text/javascript'], '/loja.js': ['loja.js', 'text/javascript'], '/visual.js': ['visual.js', 'text/javascript'], '/som.js': ['som.js', 'text/javascript'], '/musica.js': ['musica.js', 'text/javascript'], '/sintese.js': ['sintese.js', 'text/javascript'], '/sinuca.js': ['sinuca.js', 'text/javascript'], '/truco.js': ['truco.js', 'text/javascript'], '/esfera.js': ['esfera.js', 'text/javascript'], '/queda.js': ['queda.js', 'text/javascript'],
+   '/img/verso.jpg': ['img/verso-raiz.webp', 'image/webp'], // endereço antigo: janelas abertas antes da troca ainda pedem
+   '/fisica.js': ['fisica.js', 'text/javascript'], '/estilo.css': ['estilo.css', 'text/css'],
+-  ...Object.fromEntries(['capa.jpg', 'capa-celular.jpg', 'podio-truco.webp', 'podio-truco-celular.webp', 'podio-sinuca.webp', 'podio-sinuca-celular.webp', 'coroa.webp', ...['classico', 'premium', 'shadow', 'bone', 'royal', 'eclipse'].map((t) => `taco-${t}.webp`), 'truco.jpg', 'sinuca.jpg', ...['raiz', 'faroeste', 'shogun', 'reliquia', 'imperial', 'draconica'].flatMap((v) => [`verso-${v}.webp`, `verso-${v}-p.webp`, `verso-${v}-m.webp`]), ...['boteco', 'sinuca', 'praia', 'campo', 'quebrada'].flatMap((f) => [`fundo-${f}.webp`, `fundo-${f}-p.webp`]), ...['classica', 'boteco', 'rua', 'atlantida', 'imperial', 'eclipse'].map((m) => `mesa-${m}.webp`), 'feltro.jpg', 'logo.png', 'logo-mesa.png', ...['paulista', 'mineiro', 'bola8', 'bola9', 'brasileira'].flatMap((m) => [`sala-${m}.jpg`, `sala-${m}-celular.jpg`, `foto-${m}.jpg`])].map((n) => ['/img/' + n, ['img/' + n, n.endsWith('png') ? 'image/png' : n.endsWith('webp') ? 'image/webp' : 'image/jpeg']])),
++  ...Object.fromEntries(['capa.jpg', 'capa-celular.jpg', 'podio-truco.webp', 'podio-truco-celular.webp', 'podio-sinuca.webp', 'podio-sinuca-celular.webp', 'coroa.webp', 'sala-tacos.webp', 'ficha.webp', ...['classico', 'premium', 'shadow', 'bone', 'royal', 'eclipse'].map((t) => `taco-${t}.webp`), 'truco.jpg', 'sinuca.jpg', ...['raiz', 'faroeste', 'shogun', 'reliquia', 'imperial', 'draconica'].flatMap((v) => [`verso-${v}.webp`, `verso-${v}-p.webp`, `verso-${v}-m.webp`]), ...['boteco', 'sinuca', 'praia', 'campo', 'quebrada'].flatMap((f) => [`fundo-${f}.webp`, `fundo-${f}-p.webp`]), ...['classica', 'boteco', 'rua', 'atlantida', 'imperial', 'eclipse'].map((m) => `mesa-${m}.webp`), 'feltro.jpg', 'logo.png', 'logo-mesa.png', ...['paulista', 'mineiro', 'bola8', 'bola9', 'brasileira'].flatMap((m) => [`sala-${m}.jpg`, `sala-${m}-celular.jpg`, `foto-${m}.jpg`, `leque-${m}.webp`])].map((n) => ['/img/' + n, ['img/' + n, n.endsWith('png') ? 'image/png' : n.endsWith('webp') ? 'image/webp' : 'image/jpeg']])),
+   ...Object.fromEntries(CAPAS.flatMap((c) => [`torneio-${c}.jpg`, `torneio-${c}-p.jpg`]).map((n) => ['/img/' + n, ['img/' + n, 'image/jpeg']])),
+   ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`/img/elo-${n}.svg`, [`img/elo-${n}.svg`, 'image/svg+xml']])),
+   '/img/av-robo.svg': ['img/av-robo.svg', 'image/svg+xml'],

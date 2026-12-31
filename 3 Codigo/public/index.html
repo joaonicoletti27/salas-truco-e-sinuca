@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cai Dentro</title>
+<link rel="icon" href="data:,">
+<script src="/tema.js"></script>
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<svg hidden aria-hidden="true">
+  <symbol id="i-par" viewBox="0 0 150 126"><g stroke="none"><g transform="rotate(17 105 60)"><rect x="75" y="13" width="62" height="92" rx="9" fill="#d3c8bd"/><rect x="75" y="10" width="62" height="92" rx="9" fill="#f6f1ec"/><g fill="#13151d" transform="translate(91 40) scale(1.450)"><circle cx="12" cy="7" r="4.8"/><circle cx="6.7" cy="14" r="4.8"/><circle cx="17.3" cy="14" r="4.8"/><path d="M10.4 11h3.2c0 5 .8 8.300 2.900 11H7.500c2.100-2.700 2.900-6 2.900-11z"/></g></g><g transform="rotate(-19 50 63)"><rect x="17" y="19" width="72" height="99" rx="10" fill="#00000030"/><rect x="13" y="16" width="72" height="99" rx="10" fill="#d9cfc5"/><rect x="13" y="12" width="72" height="99" rx="10" fill="#fff"/><path fill="#f7560a" transform="translate(28 40) scale(1.750)" d="M12 21C5 15 2 11.5 2 7.6 2 4.6 4.3 2.5 7 2.5c2 0 3.9 1.1 5 3 1.1-1.9 3-3 5-3 2.7 0 5 2.1 5 5.1 0 3.9-3 7.4-10 13.4z"/></g></g></symbol><symbol id="i-inicio" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.500V20h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-truco" viewBox="0 0 24 24"><path d="m9.500 6.500 9.300 1.200a1.500 1.500 0 0 1 1.300 1.700l-1.200 9.200a1.500 1.500 0 0 1-1.700 1.300l-6.300-.8a1.500 1.500 0 0 1-1.300-1.700zM9 9.500 7.800 5.200 14 4.500l.3 2.500M7.500 17.500 5 18 2.500 7l5.500-1.300"/></symbol>
+  <symbol id="i-sinuca" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10.200" r="1.700"/><circle cx="12" cy="14" r="2.100"/></symbol>
+  <symbol id="i-ranking" viewBox="0 0 24 24"><path d="M4 11h4v9H4zM10 4h4v16h-4zM16 8h4v12h-4z"/></symbol>
+  <symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.500 20c.5-4 3.500-6 7.500-6s7 2 7.500 6"/></symbol>
+  <symbol id="i-musica" viewBox="0 0 24 24"><path d="M9 17.500V5.500l10-2v12"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></symbol>
+  <symbol id="i-virar" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="8" height="13" rx="1.500"/><path d="M14.500 12.500h4.500a1.500 1.500 0 0 1 1.500 1.500v5a1.500 1.500 0 0 1-1.500 1.500H8.500M15 4.500a5 5 0 0 1 4.500 4.500m0 0 1.700-1.800M19.500 9l-1.900-1.500"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M10.300 3h3.400l.6 2.600 1.700 1 2.500-.8 1.700 3-1.900 1.800v2l1.900 1.800-1.700 3-2.500-.8-1.700 1-.6 2.600h-3.400l-.6-2.600-1.700-1-2.500.8-1.700-3 1.900-1.800v-2L3.800 8.800l1.700-3 2.500.8 1.700-1z"/></symbol>
+  <symbol id="i-s1" viewBox="0 0 24 24"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10.500h1.500a2.500 2.500 0 0 1 0 5H16M8 6.300c0-1.400 1-1.600 1-3M12 6.300c0-1.400 1-1.600 1-3M4 21.500h13"/></symbol>
+  <symbol id="i-s2" viewBox="0 0 24 24"><path d="M6 11a3.500 3.500 0 0 1 1-6.800c1-.7 9-.7 10 0A3.500 3.500 0 0 1 18 11v8a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 19zM9.500 9l5 5M9.500 13.500l3.500 3.500"/></symbol>
+  <symbol id="i-s3" viewBox="0 0 24 24"><path d="M6 8h12l-1.500 13h-9zM6.700 13h10.600M12 8l1.800-5H17"/></symbol>
+  <symbol id="i-s4" viewBox="0 0 24 24"><path d="M5 9h10v11.500H5zM15 11h2.500a1.500 1.500 0 0 1 1.500 1.500v4a1.500 1.500 0 0 1-1.500 1.500H15M8.300 12.500v5M11.700 12.500v5M5 9a2.400 2.400 0 0 1 1-4.400 3 3 0 0 1 5-1.200 3 3 0 0 1 4.400 2.100A2 2 0 0 1 15 9"/></symbol>
+  <symbol id="i-s5" viewBox="0 0 24 24"><path d="M3 21l3.800-3.800M17.500 6.500 21 3M6.500 14l3.500 3.500 2-2L8.500 12zM9.900 10.600l3.500 3.500 2-2-3.500-3.500zM13.300 7.200l3.500 3.500 2-2-3.500-3.500z"/></symbol>
+  <symbol id="i-s6" viewBox="0 0 24 24"><path d="M12 2.500c.5 4 6 5.700 6 11.500a6 6 0 0 1-12 0c0-2.700 1.500-4.200 2.600-5.300.2 1.600.9 2.200 1.500 2.400C9.900 8.200 10.700 5 12 2.500zM12 13.500c-1.600 1.500-2.200 2.400-2.200 3.500a2.200 2.200 0 0 0 4.400 0c0-1.100-.6-2-2.200-3.500z"/></symbol>
+  <symbol id="i-s7" viewBox="0 0 24 24"><path d="M3.500 11 12 4l8.500 7v9.500h-17zM9 14.900a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM15 14.900a1.500 1.500 0 1 0 0-3 1.500 1.500 0 0 0 0 3zM6.500 20.500c0-2.300.9-3.300 2.500-3.300s2.500 1 2.500 3.300M12.500 20.500c0-2.300.9-3.300 2.500-3.300s2.500 1 2.500 3.300"/></symbol>
+  <symbol id="i-s8" viewBox="0 0 24 24"><path d="M6 3.500C3 9.500 3 21 12 21s9-11.500 6-17.500l-3.500 1C16.700 9 16.500 17 12 17S7.300 9 9.500 4.500zM5.800 10.500h.01M7.300 16.300h.01M12 19h.01M16.700 16.300h.01M18.200 10.500h.01"/></symbol>
+  <symbol id="i-s9" viewBox="0 0 24 24"><path d="M13.500 2.500 5 13.500h6l-1.500 8L19 10h-6.500z"/></symbol>
+  <symbol id="i-s10" viewBox="0 0 24 24"><path d="M7 3.500h10l-.8 12.700H7.800zM7.600 12h8.800M2.800 15.500c1 1.800 4.700 2.700 9.200 2.700s8.200-.9 9.200-2.700c0 3.500-4 5-9.200 5s-9.200-1.500-9.200-5z"/></symbol>
+  <symbol id="i-s11" viewBox="0 0 24 24"><path d="M4.500 17.500 3 7l5 4 4-7 4 7 5-4-1.500 10.500zM4.500 20.500h15"/></symbol>
+  <symbol id="i-s12" viewBox="0 0 24 24"><path d="M7 3.500h10V10a5 5 0 0 1-10 0zM7 5.500H3.800c0 3.300 1.200 5 3.600 5M17 5.500h3.200c0 3.300-1.200 5-3.600 5M12 15v3M8 20.500h8c0-1.600-1.500-2.500-4-2.500s-4 .9-4 2.500zM12 5.800l.8 1.700 1.900.2-1.400 1.300.4 1.800-1.700-.9-1.700.9.4-1.800-1.400-1.300 1.900-.2z"/></symbol>
+  <symbol id="i-som" viewBox="0 0 24 24"><path d="M4 9.500h4l5-4v13l-5-4H4zM16 9a4.200 4.200 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M4 9.500h4l5-4v13l-5-4H4zM16 9.500l5 5M21 9.500l-5 5"/></symbol>
+  <symbol id="i-amigos" viewBox="0 0 24 24"><circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 19.500c.4-3.600 3-5.300 6.500-5.300s6.100 1.700 6.500 5.300M16 5.300a3.300 3.300 0 0 1 0 6.400M18 14.700c2 .7 3.200 2.300 3.500 4.800"/></symbol>
+  <symbol id="i-inventario" viewBox="0 0 24 24"><path d="M8.500 7V5.500a3.500 3.500 0 0 1 7 0V7M5 20.500V12a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v8.500zM8.500 20.500V15h7v5.500M8.500 11h7"/></symbol>
+  <symbol id="i-loja" viewBox="0 0 24 24"><path d="M4 9.500 5.300 4h13.400L20 9.500M4 9.500a2.700 2.700 0 0 0 5.300 0 2.700 2.700 0 0 0 5.400 0 2.700 2.700 0 0 0 5.300 0M5.300 12.500V20h13.400v-7.500M10 20v-4.500h4V20"/></symbol>
+  <symbol id="i-torneio" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 5.500H3.500C3.500 9 5 10.800 7.300 11M17 5.500h3.500C20.500 9 19 10.800 16.700 11M12 15v3.500M8 20.500h8l-1-2H9z"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l7.500 2.800v5.700c0 4.500-3 7.900-7.500 9.500-4.500-1.600-7.500-5-7.500-9.500V5.800zM8.700 12l2.400 2.400 4.300-4.600"/></symbol>
+  <symbol id="i-celular" viewBox="0 0 24 24"><path d="M8 2.500h8A1.500 1.500 0 0 1 17.500 4v16a1.500 1.500 0 0 1-1.500 1.500H8A1.500 1.500 0 0 1 6.500 20V4A1.500 1.500 0 0 1 8 2.500zM10.700 18.500h2.600"/></symbol>
+  <symbol id="i-sair" viewBox="0 0 24 24"><path d="M13 7V4H5v16h8v-3M9.500 12H21m-3.500-3.500L21 12l-3.500 3.500"/></symbol>
+</svg>
+
+<header class="topo" id="topo">
+  <a href="#inicio" class="logo" aria-label="Cai Dentro: página inicial"><img src="/img/logo.png" width="380" height="80" alt="Cai Dentro"></a>
+  <nav class="menu-topo" aria-label="Principal"><a href="#inicio">Início</a><a href="#torneios">Torneios</a><a href="#ranking">Ranking</a><a href="#loja">Loja</a><a href="#inventario" class="so-conta" hidden>Inventário</a></nav>
+  <div class="conta">
+    <input class="vol" type="range" min="0" max="100" step="5" aria-label="Volume dos sons"><button class="icone bt-som" type="button"><svg><use href="#i-som"/></svg></button>
+    <button id="recarregar" class="claro" hidden>Recarregar</button>
+    <span id="saldo" hidden></span>
+    <button id="avatar" class="avatar" aria-label="Ajustes e regras"><svg><use href="#i-pessoa"/></svg></button>
+    <button id="entrar" class="claro">Entrar</button><button id="criar" class="forte">Criar conta</button>
+  </div>
+</header>
+<nav class="lateral" id="lateral" aria-label="Seções">
+  <a href="#inicio"><svg><use href="#i-inicio"/></svg>Início</a><a href="#torneios"><svg><use href="#i-torneio"/></svg>Torneios</a><a href="#ranking"><svg><use href="#i-ranking"/></svg>Ranking</a><a href="#loja"><svg><use href="#i-loja"/></svg>Loja</a><a href="#inventario" class="so-conta" hidden><svg><use href="#i-inventario"/></svg>Inventário</a><button id="menu-amigos" class="m-amigos" type="button" hidden><svg><use href="#i-amigos"/></svg><span>Amigos</span><em class="am-selo" hidden></em></button><button class="bt-som" type="button"><svg><use href="#i-som"/></svg><span>Som</span></button>
+</nav>
+
+<div class="miolo" id="miolo">
+  <div id="espera" class="espera" hidden>
+    <span class="e-icone" id="espera-icone"></span>
+    <div class="e-texto"><b role="status">Procurando adversário</b><p id="espera-texto"></p><small id="espera-nota"></small></div>
+    <span class="e-tempo" data-fila role="timer" aria-label="Tempo na fila"></span>
+    <button id="cancelar">Sair da fila</button>
+  </div>
+
+  <main id="p-inicio" hidden>
+    <section class="capa">
+      <div class="chamada"><span class="vivo" data-vivo></span><h1>Aqui é jogo de verdade.</h1><p>Truco e sinuca em um só lugar.</p><button id="escolher" class="forte">Escolher jogo <span aria-hidden="true">→</span></button></div>
+      <div class="foto" aria-hidden="true"></div>
+    </section>
+    <div class="corpo salas" id="jogos">
+      <h2 class="risco" id="jogos-truco">Truco</h2>
+      <div class="capas duas"><a href="#paulista"><picture><source media="(max-width:760px)" srcset="/img/sala-paulista-celular.jpg"><img src="/img/sala-paulista.jpg" alt="Truco Paulista: entrar"></picture><span class="vivo" data-vivo="paulista"></span></a><a href="#mineiro"><picture><source media="(max-width:760px)" srcset="/img/sala-mineiro-celular.jpg"><img src="/img/sala-mineiro.jpg" alt="Truco Mineiro: entrar"></picture><span class="vivo" data-vivo="mineiro"></span></a></div>
+      <h2 class="risco" id="jogos-sinuca">Sinuca</h2>
+      <div class="capas"><a href="#bola8"><picture><source media="(max-width:760px)" srcset="/img/sala-bola8-celular.jpg"><img src="/img/sala-bola8.jpg" alt="Bola 8: entrar"></picture><span class="vivo" data-vivo="bola8"></span></a><a href="#bola9"><picture><source media="(max-width:760px)" srcset="/img/sala-bola9-celular.jpg"><img src="/img/sala-bola9.jpg" alt="Bola 9: entrar"></picture><span class="vivo" data-vivo="bola9"></span></a><a href="#brasileira"><picture><source media="(max-width:760px)" srcset="/img/sala-brasileira-celular.jpg"><img src="/img/sala-brasileira.jpg" alt="Sinuca Brasileira: entrar"></picture><span class="vivo" data-vivo="brasileira"></span></a></div>
+      <p class="nota">Fichas fictícias, sem valor em dinheiro.</p>
+    </div>
+  </main>
+
+  <main id="p-valores" class="corpo valores" hidden>
+    <a href="#inicio" class="volta">‹ Início / <span id="familia"></span></a>
+    <section class="faixa faixa-salas" id="faixa"><h1 id="titulo-mesas"></h1><p>Escolha o valor da sala</p><span id="faixa-vivo" class="vivo"></span><img id="faixa-leque" class="leque" alt="" width="1380" height="640"></section>
+    <div class="filtros"><div id="modos" class="modos" role="group" aria-label="Modalidade"></div><div class="acoes"><button id="treinar" class="claro">Treinar com o robô, de graça</button><button class="claro" data-regras>Ver as regras</button></div></div>
+    <div id="niveis" class="niveis" role="group" aria-label="Filtrar salas por faixa"></div>
+    <div id="mesas" class="grupos"></div>
+    <p class="nota">O número grande é a entrada. A taxa da casa é paga à parte e o vencedor leva o pote inteiro.<br><b>Fichas fictícias, sem valor em dinheiro.</b></p>
+  </main>
+
+  <main id="p-perfil" class="corpo perfil lendo" hidden>
+    <section class="cartao pf-topo">
+      <div class="pf-quem"><span id="pf-foto" class="avatar"></span><div><h1 id="pf-nome"></h1><div class="acoes"><button id="foto-trocar" class="claro">Trocar avatar</button><button id="nick-trocar" class="claro">Trocar nick</button><input id="foto-arquivo" type="file" accept="image/jpeg,image/png,image/webp" hidden></div></div></div>
+      <div class="pf-nivel"><b id="pf-nivel"></b><span id="pf-xp"></span><div class="barra"><i id="pf-barra"></i></div></div><div class="pf-bordas"><ul id="pf-elos"></ul><p id="pf-proxima" class="nota"></p></div>
+      <div id="pf-numeros" class="pf-numeros"></div><div id="pf-jogos" class="pf-jogos"></div>
+    </section>
+    <section id="pf-alerta" class="pf-alerta" hidden><p><b>Proteja sua conta</b>Ela só existe neste navegador. Se você limpar os dados dele, perde as fichas e o XP.</p><button id="pf-proteger" class="forte">Criar e-mail e senha</button></section>
+    <div class="pf-colunas">
+      <div><section class="cartao"><h2>Últimas partidas</h2><ul id="pf-historico" class="historico"></ul><button id="pf-mais" class="claro">Ver mais</button></section>
+        </div>
+      <div><section class="cartao"><h2>Conta e segurança</h2><div id="pf-conta"></div><details><summary>Atividade recente</summary><ul id="pf-atividade" class="atividade"></ul></details></section>
+        <section class="cartao"><h2>Preferências</h2>
+          <fieldset class="temas"><legend>Tema</legend><label><input type="radio" name="tema-perfil" value="claro"><span>Branco</span></label><label><input type="radio" name="tema-perfil" value="escuro"><span>Preto</span></label><label><input type="radio" name="tema-perfil" value="auto"><span>Automático</span></label></fieldset>
+          <div class="opcao-som"><b>Sons</b><button class="icone bt-som" type="button"><svg><use href="#i-som"/></svg></button><input class="vol" type="range" min="0" max="100" step="5" aria-label="Volume dos sons"><output class="vol-n"></output></div>
+  <div class="opcao-som"><b>Música</b><button class="icone bt-musica" type="button"><svg><use href="#i-musica"/></svg></button><input class="vol-m" type="range" min="0" max="100" step="5" aria-label="Volume da música"><output class="vol-mn"></output></div>
+          <fieldset id="pf-chamar" class="temas"><legend>Quem pode me chamar para jogar</legend></fieldset></section>
+        <div class="acoes"><button id="pf-admin" class="forte" data-ir="admin" hidden>Painel de Admin</button><button class="claro" data-regras>Regras dos jogos</button><button id="pf-sair" class="claro">Sair da conta</button></div></div>
+    </div>
+  </main>
+
+  <main id="p-admin" class="corpo admin" hidden></main>
+
+  <main id="p-torneios" class="corpo" hidden>
+    <div id="torneios-lista" class="torneios-lista"><div class="loja-topo"><h1>Torneios</h1><p>Mata-mata o dia inteiro, de graça ou valendo fichas.</p></div>
+      <div id="torneios-filtro" class="modos" role="group" aria-label="Escolher jogo"></div><div id="torneios-partes" class="loja-itens"></div></div>
+    <div id="torneio-ver" class="torneio-ver" hidden></div>
+  </main>
+
+  <main id="p-loja" class="corpo loja" hidden>
+    <div class="loja-topo"><h1>Loja</h1><p>Tudo aqui é só visual. Nenhum item dá vantagem no jogo.</p></div>
+    <div id="loja-filtro" class="modos" role="group" aria-label="Escolher categoria"></div>
+    <div id="loja-itens" class="loja-itens"></div>
+    <p class="nota">O que você gasta na loja fica 7 dias fora da recarga grátis de fichas.</p>
+  </main>
+
+  <main id="p-inventario" class="corpo inventario" hidden>
+    <div class="loja-topo"><h1>Inventário</h1><p>Tudo o que é seu. Toque em um item para usar na próxima partida.</p></div>
+    <div id="inv-partes" class="inv-partes"></div>
+  </main>
+
+  <main id="p-ranking" class="corpo" hidden>
+    <section id="r-capa" class="r-capa">
+      <div class="r-topo"><div><h1>Ranking do mês</h1><p id="r-mes"></p></div><div class="r-prazo"><span>Termina em</span><b id="r-prazo"></b></div></div>
+      <div class="r-jogos" role="group" aria-label="Escolher ranking"><button id="r-truco">Truco</button><button id="r-sinuca">Sinuca</button></div>
+      <div id="podio" class="podio"></div>
+    </section>
+    <div class="r-lista">
+    <table class="tabela" id="tabela"><thead><tr><th>Pos.</th><th>Jogador</th><th>Partidas</th><th>Vitórias</th><th>Aproveitamento</th><th>XP do mês</th></tr></thead><tbody id="r-linhas"></tbody></table>
+    <section class="passados"><h2>Campeões anteriores</h2><div id="campeoes"></div></section>
+    <p class="nota">Vence quem tiver mais XP no mês. Empatou? Vale quem tem mais vitórias e, depois, quem chegou primeiro. Prêmios em fichas fictícias, pagos na virada do mês, no horário de Brasília.</p>
+    <div id="minha-pos" class="minha-pos"></div>
+    </div>
+  </main>
+
+  <main id="p-termos" class="corpo doc" hidden>
+    <div class="doc-topo"><a href="#inicio" class="volta">‹ Início</a><h1>Termos de uso</h1><p class="nota">Atualizado em 27 de dezembro de 2026. O site ainda está em fase de testes.</p></div>
+    <details class="doc-indice" open><summary>Índice</summary><ol><li><button type="button" data-clausula="t-1">O que é o Cai Dentro</button></li><li><button type="button" data-clausula="t-2">Quem pode jogar</button></li><li><button type="button" data-clausula="t-3">Cadastro e conta</button></li><li><button type="button" data-clausula="t-4">Fichas</button></li><li><button type="button" data-clausula="t-5">Salas, entrada e taxa</button></li><li><button type="button" data-clausula="t-6">A partida</button></li><li><button type="button" data-clausula="t-7">Sorteio e resultado</button></li><li><button type="button" data-clausula="t-8">Prêmio</button></li><li><button type="button" data-clausula="t-9">Torneios</button></li><li><button type="button" data-clausula="t-10">XP e ranking</button></li><li><button type="button" data-clausula="t-11">Loja e itens</button></li><li><button type="button" data-clausula="t-12">Jogo limpo</button></li><li><button type="button" data-clausula="t-13">Nick, chat e respeito</button></li><li><button type="button" data-clausula="t-14">Suspensão</button></li><li><button type="button" data-clausula="t-15">Falhas e manutenção</button></li><li><button type="button" data-clausula="t-16">Privacidade</button></li><li><button type="button" data-clausula="t-17">Atendimento</button></li><li><button type="button" data-clausula="t-18">Mudanças nestes termos</button></li></ol></details>
+    <div class="doc-texto">
+      <section class="doc-resumo"><h2>Resumo dos termos</h2><p class="nota">Este resumo ajuda na leitura, mas não substitui o texto completo.</p><div class="doc-perguntas">
+        <div><h3>O que é o Cai Dentro?</h3><p>Um site de truco e sinuca entre pessoas, um contra um, com fichas fictícias. <span>(cláusula <button class="elo" type="button" data-clausula="t-1" aria-label="Ir para a cláusula 1">1</button>)</span></p></div>
+        <div><h3>Quem pode jogar?</h3><p>Pessoas com 18 anos ou mais, com uma única conta cada. <span>(cláusulas <button class="elo" type="button" data-clausula="t-2" aria-label="Ir para a cláusula 2">2</button>, <button class="elo" type="button" data-clausula="t-3" aria-label="Ir para a cláusula 3">3</button>)</span></p></div>
+        <div><h3>As fichas valem dinheiro?</h3><p>Não. Elas não são vendidas, trocadas nem sacadas. Acabou? Você recarrega de graça. <span>(cláusula <button class="elo" type="button" data-clausula="t-4" aria-label="Ir para a cláusula 4">4</button>)</span></p></div>
+        <div><h3>Quanto custa cada partida?</h3><p>A sala mostra antes a entrada, a taxa da casa e o prêmio, tudo em fichas. Quem vence leva o pote. <span>(cláusulas <button class="elo" type="button" data-clausula="t-5" aria-label="Ir para a cláusula 5">5</button>, <button class="elo" type="button" data-clausula="t-8" aria-label="Ir para a cláusula 8">8</button>)</span></p></div>
+        <div><h3>Posso desistir depois de entrar?</h3><p>Na fila, sim, e tudo volta para você. Depois que a partida começa, desistir é perder. <span>(cláusulas <button class="elo" type="button" data-clausula="t-5" aria-label="Ir para a cláusula 5">5</button>, <button class="elo" type="button" data-clausula="t-6" aria-label="Ir para a cláusula 6">6</button>)</span></p></div>
+        <div><h3>E se a minha conexão cair?</h3><p>Você tem 60 segundos para voltar. Se não der tempo, perde a partida. <span>(cláusula <button class="elo" type="button" data-clausula="t-6" aria-label="Ir para a cláusula 6">6</button>)</span></p></div>
+        <div><h3>Alguém consegue ver minhas cartas?</h3><p>Não. O servidor embaralha, guarda as cartas e decide o resultado. <span>(cláusula <button class="elo" type="button" data-clausula="t-7" aria-label="Ir para a cláusula 7">7</button>)</span></p></div>
+        <div><h3>E os torneios, o ranking e a loja?</h3><p>Os prêmios são em fichas fictícias. Os itens da loja só mudam a aparência. <span>(cláusulas <button class="elo" type="button" data-clausula="t-9" aria-label="Ir para a cláusula 9">9</button>, <button class="elo" type="button" data-clausula="t-10" aria-label="Ir para a cláusula 10">10</button>, <button class="elo" type="button" data-clausula="t-11" aria-label="Ir para a cláusula 11">11</button>)</span></p></div>
+        <div><h3>O que não pode?</h3><p>Combinar resultado, perder de propósito, ter mais de uma conta, usar robô ou desrespeitar os outros. <span>(cláusulas <button class="elo" type="button" data-clausula="t-12" aria-label="Ir para a cláusula 12">12</button>, <button class="elo" type="button" data-clausula="t-13" aria-label="Ir para a cláusula 13">13</button>)</span></p></div>
+        <div><h3>Como falo com o Cai Dentro?</h3><p>O canal de atendimento será publicado antes da abertura do site ao público. <span>(cláusula <button class="elo" type="button" data-clausula="t-17" aria-label="Ir para a cláusula 17">17</button>)</span></p></div>
+      </div></section>
+      <section id="t-1" tabindex="-1"><h2><span>1.</span> O que é o Cai Dentro</h2><p>O Cai Dentro é um site de truco e sinuca entre pessoas, sempre um contra um. No truco, há o Paulista e o Mineiro. Na sinuca, a Bola 8, a Bola 9 e a Brasileira.</p><p>O site organiza as partidas e aplica as regras. Também há um treino grátis contra o robô, que não vale fichas nem XP.</p><p>Ao criar uma conta ou jogar, você concorda com estes termos.</p></section>
+      <section id="t-2" tabindex="-1"><h2><span>2.</span> Quem pode jogar</h2><p>Só pessoas com 18 anos ou mais. Menores de idade não podem criar conta nem jogar, e a conta de um menor pode ser encerrada.</p></section>
+      <section id="t-3" tabindex="-1"><h2><span>3.</span> Cadastro e conta</h2><p>Cada pessoa deve ter uma conta só. Ela é pessoal: não venda, não empreste e não deixe outra pessoa jogar por você.</p><p>Use um e-mail seu e guarde bem a senha. Se notar um acesso estranho, troque a senha no perfil: isso desconecta os outros aparelhos.</p></section>
+      <section id="t-4" tabindex="-1"><h2><span>4.</span> Fichas</h2><p>As fichas são fictícias. Elas não são vendidas, não podem ser trocadas por dinheiro, produtos ou serviços e não podem ser sacadas.</p><p>Toda conta nova recebe fichas de boas-vindas. Quando o saldo fica baixo, você pode recarregar de graça. O que foi gasto na loja fica 7 dias fora dessa recarga.</p><p>Se um erro do site der ou tirar fichas por engano, podemos corrigir o saldo.</p></section>
+      <section id="t-5" tabindex="-1"><h2><span>5.</span> Salas, entrada e taxa</h2><p>Cada sala mostra, antes de você entrar, o valor da entrada, a taxa da casa e o prêmio. A taxa é somada à entrada.</p><p>Enquanto não aparece um adversário, você pode sair da fila e recebe tudo de volta, inclusive a taxa. Depois que a partida começa, a entrada não é devolvida.</p></section>
+      <section id="t-6" tabindex="-1"><h2><span>6.</span> A partida</h2><p>Valem as <button class="elo" type="button" data-regras>regras dos jogos</button> publicadas no site. Cada jogada tem um tempo, mostrado na tela.</p><p>No truco, se o seu tempo acabar, o site joga sua primeira carta ou corre do pedido. Na sinuca, estourar o tempo é falta, e na terceira vez seguida você perde a partida.</p><p>Se a sua conexão cair, você tem 60 segundos para voltar. Se não voltar, perde a partida. Quem desiste também perde.</p></section>
+      <section id="t-7" tabindex="-1"><h2><span>7.</span> Sorteio e resultado</h2><p>As cartas são embaralhadas pelo servidor, com um sorteio feito para não ser previsível. As cartas do adversário não são enviadas para o seu aparelho antes de aparecerem na mesa.</p><p>Quem decide o resultado é o servidor. A tela só mostra o que aconteceu.</p></section>
+      <section id="t-8" tabindex="-1"><h2><span>8.</span> Prêmio</h2><p>Quem vence recebe o pote, que é a soma das duas entradas. As fichas entram no saldo assim que a partida termina.</p></section>
+      <section id="t-9" tabindex="-1"><h2><span>9.</span> Torneios</h2><p>Os torneios são mata-mata: perdeu, saiu. Você pode cancelar a inscrição enquanto elas estiverem abertas e recebe de volta o que pagou.</p><p>O torneio precisa de pelo menos 4 pessoas. Se não completar, ou se o site o cancelar, a inscrição volta inteira. Quem não aparece quando é chamado pode ser eliminado.</p></section>
+      <section id="t-10" tabindex="-1"><h2><span>10.</span> XP e ranking</h2><p>As partidas valendo fichas dão XP, que conta para o seu nível e para o ranking do mês. Jogar muitas vezes com a mesma pessoa no mesmo dia rende cada vez menos XP, até não render nada.</p><p>Os três primeiros de cada ranking ganham fichas fictícias na virada do mês, no horário de Brasília.</p></section>
+      <section id="t-11" tabindex="-1"><h2><span>11.</span> Loja e itens</h2><p>Os itens da loja mudam só a aparência e não dão vantagem no jogo. Eles são comprados com fichas fictícias, valem só dentro do site e não podem ser vendidos nem passados para outra conta.</p></section>
+      <section id="t-12" tabindex="-1"><h2><span>12.</span> Jogo limpo</h2><p>Não é permitido combinar resultado, perder de propósito, usar mais de uma conta, usar robô ou programa que ajude na jogada, nem aproveitar falhas do site.</p><p>Se encontrar uma falha, conte para a gente em vez de usá-la.</p></section>
+      <section id="t-13" tabindex="-1"><h2><span>13.</span> Nick, chat e respeito</h2><p>Nick, foto e mensagens não podem ofender, ameaçar, enganar, discriminar ou se passar por outra pessoa.</p><p>Você pode bloquear e denunciar outro jogador pelo perfil dele.</p></section>
+      <section id="t-14" tabindex="-1"><h2><span>14.</span> Suspensão</h2><p>Quem descumprir estes termos pode ter a conta suspensa, por um tempo ou de vez. O motivo aparece na tela da pessoa suspensa.</p></section>
+      <section id="t-15" tabindex="-1"><h2><span>15.</span> Falhas e manutenção</h2><p>O site pode mudar, falhar ou sair do ar para manutenção. Se ele cair no meio de uma partida, a partida é cancelada e as entradas voltam para os dois jogadores.</p></section>
+      <section id="t-16" tabindex="-1"><h2><span>16.</span> Privacidade</h2><p>A <a href="#privacidade">Política de Privacidade</a> explica quais dados guardamos e para quê.</p></section>
+      <section id="t-17" tabindex="-1"><h2><span>17.</span> Atendimento</h2><p>O nome do responsável e o canal de atendimento serão publicados aqui antes da abertura do site ao público.</p></section>
+      <section id="t-18" tabindex="-1"><h2><span>18.</span> Mudanças nestes termos</h2><p>Se estes termos mudarem, a data no alto desta página muda junto.</p><p>Nada aqui tira os direitos que a lei brasileira garante a você.</p></section>
+    </div>
+  </main>
+
+  <main id="p-privacidade" class="corpo doc" hidden>
+    <div class="doc-topo"><a href="#inicio" class="volta">‹ Início</a><h1>Política de Privacidade</h1><p class="nota">Atualizado em 27 de dezembro de 2026. O site ainda está em fase de testes.</p></div>
+    <details class="doc-indice" open><summary>Índice</summary><ol><li><button type="button" data-clausula="v-1">O que guardamos</button></li><li><button type="button" data-clausula="v-2">Para que usamos</button></li><li><button type="button" data-clausula="v-3">O que os outros jogadores veem</button></li><li><button type="button" data-clausula="v-4">Chat</button></li><li><button type="button" data-clausula="v-5">Com quem dividimos</button></li><li><button type="button" data-clausula="v-6">O que fica no seu navegador</button></li><li><button type="button" data-clausula="v-7">Seus direitos</button></li><li><button type="button" data-clausula="v-8">Contato</button></li></ol></details>
+    <div class="doc-texto">
+      <section class="doc-resumo"><h2>Resumo da política</h2><p class="nota">Este resumo ajuda na leitura, mas não substitui o texto completo.</p><div class="doc-perguntas">
+        <div><h3>O que vocês guardam?</h3><p>Dados da conta, das partidas, dos amigos, do chat e da segurança. <span>(cláusula <button class="elo" type="button" data-clausula="v-1" aria-label="Ir para a cláusula 1">1</button>)</span></p></div>
+        <div><h3>Vocês vendem meus dados?</h3><p>Não. E o site não tem anúncios nem rastreadores. <span>(cláusulas <button class="elo" type="button" data-clausula="v-2" aria-label="Ir para a cláusula 2">2</button>, <button class="elo" type="button" data-clausula="v-5" aria-label="Ir para a cláusula 5">5</button>)</span></p></div>
+        <div><h3>Os outros veem meu e-mail?</h3><p>Nunca. Eles veem nick, avatar, nível, números de jogo, fichas ganhas em prêmios e se você está on-line. <span>(cláusula <button class="elo" type="button" data-clausula="v-3" aria-label="Ir para a cláusula 3">3</button>)</span></p></div>
+        <div><h3>Por quanto tempo o chat fica guardado?</h3><p>Por 90 dias. Uma denúncia guarda cópia das últimas mensagens. <span>(cláusula <button class="elo" type="button" data-clausula="v-4" aria-label="Ir para a cláusula 4">4</button>)</span></p></div>
+        <div><h3>O site usa cookies?</h3><p>Só um, por até 10 minutos, na entrada com o Google. Suas preferências ficam no navegador. <span>(cláusula <button class="elo" type="button" data-clausula="v-6" aria-label="Ir para a cláusula 6">6</button>)</span></p></div>
+        <div><h3>Posso pedir para apagar meus dados?</h3><p>Sim, a LGPD garante esse direito. O canal será publicado antes da abertura do site. <span>(cláusulas <button class="elo" type="button" data-clausula="v-7" aria-label="Ir para a cláusula 7">7</button>, <button class="elo" type="button" data-clausula="v-8" aria-label="Ir para a cláusula 8">8</button>)</span></p></div>
+      </div></section>
+      <section id="v-1" tabindex="-1"><h2><span>1.</span> O que guardamos</h2><ul>
+      <li><b>Conta:</b> nick, e-mail, avatar ou foto e data de criação. A senha é guardada embaralhada, de um jeito que nem nós conseguimos ler.</li>
+      <li><b>Entrada com o Google, quando disponível:</b> seu e-mail, seu nome e o código que identifica sua conta. Não recebemos sua senha do Google.</li>
+      <li><b>Jogo:</b> partidas, fichas, XP, torneios e itens da loja.</li>
+      <li><b>Convivência:</b> amigos, bloqueios, denúncias e mensagens do chat.</li>
+      <li><b>Segurança:</b> acessos abertos, tipo de aparelho e navegador e atividade recente da conta. O endereço de internet (IP) é usado por pouco tempo, para barrar excesso de tentativas.</li></ul></section>
+      <section id="v-2" tabindex="-1"><h2><span>2.</span> Para que usamos</h2><p>Para o jogo funcionar, proteger sua conta, evitar trapaças e tratar denúncias. Não vendemos seus dados e não usamos anúncios nem rastreadores.</p></section>
+      <section id="v-3" tabindex="-1"><h2><span>3.</span> O que os outros jogadores veem</h2><p>Seu nick, avatar, nível, borda, números de jogo, fichas ganhas em prêmios, posição no ranking e se você está on-line. Seu e-mail nunca aparece para eles.</p></section>
+      <section id="v-4" tabindex="-1"><h2><span>4.</span> Chat</h2><p>As mensagens são apagadas depois de 90 dias. Quando alguém denuncia uma conversa, uma cópia das últimas mensagens da pessoa denunciada vai junto, para análise.</p></section>
+      <section id="v-5" tabindex="-1"><h2><span>5.</span> Com quem dividimos</h2><p>Só com serviços necessários para o site funcionar, como o envio de códigos por e-mail e a entrada com o Google, ou quando a lei exigir.</p></section>
+      <section id="v-6" tabindex="-1"><h2><span>6.</span> O que fica no seu navegador</h2><p>Seu acesso, o tema, os volumes, a posição da mesa e as cores das cartas. Ao entrar com o Google, usamos um cookie que dura até 10 minutos.</p></section>
+      <section id="v-7" tabindex="-1"><h2><span>7.</span> Seus direitos</h2><p>Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir para ver, corrigir ou apagar seus dados. Nick, avatar, e-mail e senha você já troca no perfil.</p></section>
+      <section id="v-8" tabindex="-1"><h2><span>8.</span> Contato</h2><p>O nome do responsável e o canal para esses pedidos serão publicados aqui antes da abertura do site ao público.</p></section>
+    </div>
+  </main>
+
+  <footer id="pe-site" class="pe-site">
+    <div class="ps-colunas">
+      <div class="ps-marca"><a href="#inicio" class="logo" aria-label="Cai Dentro: página inicial"><img src="/img/logo.png" width="380" height="80" alt="Cai Dentro"></a><p>Truco e sinuca em um só lugar.</p></div>
+      <nav aria-labelledby="ps-1"><h2 id="ps-1"><svg><use href="#i-truco"/></svg>No salão</h2><a href="#inicio">Salas abertas</a><a href="#torneios">Torneios</a><a href="#ranking">Ranking</a><button type="button" data-regras="truco">Regras do truco</button><button type="button" data-regras="sinuca">Regras da sinuca</button></nav>
+      <nav aria-labelledby="ps-2"><h2 id="ps-2"><svg><use href="#i-pessoa"/></svg>Sua conta</h2><a href="#perfil" data-conta>Perfil e partidas</a><a href="#inventario" data-conta>Inventário</a><a href="#loja">Loja</a><button type="button" data-regras>Ajustes</button></nav>
+      <nav aria-labelledby="ps-3"><h2 id="ps-3"><svg><use href="#i-escudo"/></svg>Legal</h2><a href="#termos">Termos de uso</a><a href="#privacidade">Política de Privacidade</a></nav>
+      <div class="ps-app"><h2>Baixe o app <em>Em breve</em></h2><p><svg><use href="#i-celular"/></svg><span>Para iPhone<b>App Store</b></span></p><p><svg><use href="#i-celular"/></svg><span>Para Android<b>Google Play</b></span></p></div>
+    </div>
+    <div class="ps-fim"><span class="ps-18" aria-hidden="true">18+</span><p><b>Proibido para menores de 18 anos. Jogue com responsabilidade.</b>Fichas fictícias, sem valor em dinheiro.</p><small>© <span id="ps-ano">2026</span> Cai Dentro. Todos os direitos reservados.</small></div>
+  </footer>
+</div>
+
+<main id="jogo" hidden>
+  <header class="topo topo-jogo">
+    <a href="#inicio" class="logo" aria-label="Cai Dentro: página inicial"><img src="/img/logo.png" width="380" height="80" alt="Cai Dentro"></a>
+    <h1 id="modo"></h1>
+    <div class="conta"><input class="vol" type="range" min="0" max="100" step="5" aria-label="Volume dos sons"><button class="icone bt-som" type="button"><svg><use href="#i-som"/></svg></button><button class="icone bt-musica" type="button"><svg><use href="#i-musica"/></svg></button><button id="virar" class="icone" type="button"><svg><use href="#i-virar"/></svg></button><button id="ajustes" class="icone" aria-label="Ajustes e regras"><svg><use href="#i-ajustes"/></svg></button><button id="desistir" class="icone" aria-label="Sair da partida"><svg><use href="#i-sair"/></svg></button></div>
+  </header>
+  <div class="placar">
+    <div class="lado" id="lado-eu"><span class="avatar" id="av-eu"></span><div><b>Você</b><div class="chips" id="chips-eu"></div></div></div>
+    <div class="meio"><div class="numeros"><b id="meus"></b><i id="xis">×</i><b id="deles"></b><span id="detalhe"></span></div><span id="turno" class="turno"></span></div>
+    <div class="lado dele" id="lado-ele"><div><b id="adversario"></b><div class="chips" id="chips-ele"></div></div><button type="button" class="avatar" id="av-ele" aria-label="Ver o adversário"></button></div>
+  </div>
+  <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+  <div class="tempo"><i></i></div>
+
+  <section id="truco" hidden>
+    <div class="quadro">
+      <div class="time eu" id="q-eu"><span class="avatar" id="qa-eu"></span><div class="q-nome"><b id="q-nome-eu">Você</b><em>Na frente</em></div><div class="tentos" id="qt-eu" role="img"></div><strong id="qp-eu"></strong></div>
+      <div class="q-meio"><span>Vale</span><b id="valendo"></b><span id="valendo-un"></span><div id="rodadas" class="rodadas" role="group" aria-label="Rodadas"></div><small id="q-situacao"></small></div>
+      <div class="time ele" id="q-ele"><button type="button" class="avatar" id="qa-ele" aria-label="Ver o adversário"></button><div class="q-nome"><b id="q-nome-ele"></b><em>Na frente</em></div><div class="tentos" id="qt-ele" role="img"></div><strong id="qp-ele"></strong></div>
+    </div>
+    <div class="feltro">
+      <svg class="estampa larga" viewBox="0 0 1000 420" aria-hidden="true">
+        <ellipse cx="500" cy="210" rx="480" ry="196" stroke-width="5"/><ellipse cx="500" cy="210" rx="471" ry="187" stroke-width="1.5"/><ellipse cx="500" cy="210" rx="428" ry="144" stroke-width="1.5"/>
+        <path id="larga-a" stroke="none" d="M50 210A450 166 0 0 1 950 210"/><path id="larga-b" stroke="none" d="M42 210A458 174 0 0 0 958 210"/>
+        <text dy="6"><textPath href="#larga-a" startOffset="25%">TRUCO SE GANHA</textPath></text><text dy="6"><textPath href="#larga-a" startOffset="75%">NO GRITO</textPath></text><text dy="6"><textPath href="#larga-b" startOffset="25%">QUEM TEM MEDO</textPath></text><text dy="6"><textPath href="#larga-b" startOffset="75%">NÃO SENTA</textPath></text>
+        <image href="/img/logo-mesa.png" x="285" y="164.85" width="430" height="90.3"/>
+        <g class="naipes"><text x="440" y="293.15">♣</text><text x="480" y="293.15">♥</text><text x="520" y="293.15">♠</text><text x="560" y="293.15">♦</text></g>
+      </svg>
+      <svg class="estampa alta" viewBox="0 0 420 560" aria-hidden="true">
+        <ellipse cx="210" cy="280" rx="200" ry="262" stroke-width="5"/><ellipse cx="210" cy="280" rx="191" ry="253" stroke-width="1.5"/><ellipse cx="210" cy="280" rx="148" ry="210" stroke-width="1.5"/>
+        <path id="alta-a" stroke="none" d="M210 512A170 232 0 0 1 210 48"/><path id="alta-b" stroke="none" d="M210 48A170 232 0 0 1 210 512"/>
+        <text dy="6"><textPath href="#alta-a" startOffset="50%">TRUCO SE GANHA NO GRITO</textPath></text><text dy="6"><textPath href="#alta-b" startOffset="50%">QUEM TEM MEDO NÃO SENTA</textPath></text>
+        <image href="/img/logo-mesa.png" x="105" y="375.95" width="210" height="44.1"/>
+        <g class="naipes"><text x="150" y="452.05">♣</text><text x="190" y="452.05">♥</text><text x="230" y="452.05">♠</text><text x="270" y="452.05">♦</text></g>
+      </svg>
+      <div id="aviso-truco" class="recado" role="status" aria-live="polite"></div>
+      <div id="mao-dele" class="mao" aria-hidden="true"></div>
+      <div class="centro">
+        <div id="monte" class="monte"><div class="baralho" aria-hidden="true"></div><div><div id="vira"></div><span class="etiqueta">Vira</span></div></div>
+        <div class="jogadas"><div><div id="mesa-eu"></div><span class="etiqueta">Você</span></div><div><div id="mesa-ele"></div><span class="etiqueta" id="rotulo-ele"></span></div></div>
+        <div class="valor"><span id="pote"></span></div>
+      </div>
+      <div id="minha-mao" class="mao"></div>
+      <div id="grito" class="grito" role="status" hidden><b id="grito-nome"></b><span id="grito-texto"></span></div>
+    </div>
+    <div class="rodape"><div class="quem"><span id="vez"></span><div class="tempo"><i></i></div></div><div class="botoes"><button id="b-truco" class="forte">Truco</button><button id="b-correr" class="claro">Correr</button></div></div>
+  </section>
+
+  <section id="sinuca" class="sinuca" hidden>
+    <div class="area"><canvas id="pano" tabindex="0" aria-label="Mesa de sinuca. Arraste para mirar ou use as setas do teclado. Enter começa a força e Enter de novo taca."></canvas><canvas id="canaleta" role="img" aria-label="Bolas que já caíram"></canvas></div>
+    <div id="comandos" class="comandos">
+      <div class="c-forca"><div id="puxador" class="puxador" tabindex="0" role="button" aria-label="Força da tacada. Aperte Enter para a força começar a subir e descer, e Enter de novo para tacar. Esc cancela."><i class="carga"></i><span id="puxador-texto">Puxe o taco e solte</span><i class="alvo"></i><i class="cabo"></i></div></div>
+      <div class="c-mira"><span>Mira</span><button id="mira-menos" class="icone" aria-label="Mira fina para a esquerda">‹</button><button id="mira-mais" class="icone" aria-label="Mira fina para a direita">›</button></div>
+      <div class="c-efeito"><span>Efeito</span><div id="efeito" class="efeito" tabindex="0" role="group" aria-label="Efeito na branca. Arraste o ponto ou use as setas. Clique duas vezes para tirar."><i id="ponto"></i></div></div>
+    </div>
+    <canvas id="camada-taco" class="camada-taco" aria-hidden="true"></canvas>
+  </section>
+</main>
+
+<dialog id="d-entrar" aria-labelledby="e-titulo">
+  <div class="e-topo"><h2 id="e-titulo">Entrar</h2><form method="dialog"><button class="icone" aria-label="Fechar">×</button></form></div>
+  <button id="bt-google" class="bt-google" type="button"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.640 9.200c0-.640-.060-1.250-.160-1.840H9v3.480h4.840a4.140 4.140 0 0 1-1.800 2.720v2.260h2.910c1.700-1.570 2.690-3.880 2.690-6.620z"/><path fill="#34A853" d="M9 18c2.430 0 4.470-.810 5.960-2.180l-2.910-2.260c-.810.540-1.840.860-3.050.860-2.340 0-4.330-1.580-5.040-3.710H.960v2.330A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.960 10.710a5.410 5.410 0 0 1 0-3.420V4.960H.960a9 9 0 0 0 0 8.080z"/><path fill="#EA4335" d="M9 3.580c1.320 0 2.510.450 3.440 1.350l2.580-2.580A9 9 0 0 0 .960 4.960l3 2.330C4.670 5.160 6.660 3.580 9 3.580z"/></svg><span>Continuar com Google</span></button>
+  <p id="e-ou" class="e-ou">ou use seu e-mail</p>
+  <div id="e-abas" class="modos" role="group" aria-label="Entrar ou criar conta"><button id="e-login" type="button">Entrar</button><button id="e-criar" type="button">Criar conta</button></div>
+  <form id="f-login" class="e-form"><label>E-mail<input id="l-email" name="email" type="email" required maxlength="254" autocomplete="username"></label><label>Senha<span class="cx"><input name="senha" type="password" required maxlength="128" autocomplete="current-password"></span></label><p class="f-erro" role="alert"></p><button class="forte">Entrar</button><button id="esqueci" class="elo" type="button">Esqueci a senha</button></form>
+  <form id="f-criar" class="e-form" hidden><label>Nick<input name="nome" required minlength="2" maxlength="16" autocomplete="nickname"><small>É o nome que os outros veem.</small></label><label>E-mail<input id="c-email" name="email" type="email" required maxlength="254" autocomplete="username"></label><label>Senha<span class="cx"><input name="senha" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></span><small>Pelo menos 8 caracteres.</small></label><p class="f-erro" role="alert"></p><button class="forte">Criar conta</button><p class="nota">Você começa com 5.000 fichas fictícias, sem valor em dinheiro.</p></form>
+  <form id="f-esqueci" class="e-form" hidden><label>E-mail<input id="es-email" name="email" type="email" required maxlength="254" autocomplete="username"></label><p class="f-erro" role="alert"></p><button class="forte">Mandar código</button><button id="volta-login" class="elo" type="button">Voltar</button></form>
+  <form id="f-redefinir" class="e-form" hidden><p id="rd-nota" class="nota"></p><input id="rd-email" name="email" type="hidden"><label>Código de 6 números<input name="codigo" class="codigo" required inputmode="numeric" pattern="[0-9 ]{6,7}" maxlength="7" autocomplete="one-time-code"></label><label>Senha nova<span class="cx"><input name="senha" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></span><small>Pelo menos 8 caracteres.</small></label><p class="f-erro" role="alert"></p><button class="forte">Salvar e entrar</button></form>
+  <p id="e-aceite" class="nota">Ao criar uma conta, você confirma que tem 18 anos ou mais e aceita os <a href="/#termos" target="_blank">Termos de uso</a> e a <a href="/#privacidade" target="_blank">Política de Privacidade</a>.</p>
+</dialog>
+<dialog id="d-conta" class="d-conta"></dialog>
+<button id="aba-amigos" class="aba-amigos" type="button" aria-expanded="false" aria-controls="amigos" hidden><svg><use href="#i-amigos"/></svg><span>Amigos</span><em class="am-selo" hidden></em></button>
+<aside id="amigos" class="amigos" aria-labelledby="am-titulo" hidden>
+  <div class="am-topo"><h2 id="am-titulo" tabindex="-1">Amigos</h2><button id="am-fechar" class="icone" type="button" aria-label="Fechar amigos">×</button></div>
+  <div id="am-lista" class="am-lista"><form id="am-form-busca" role="search"><input id="am-busca" type="search" maxlength="16" placeholder="Buscar pelo nick" aria-label="Buscar jogador pelo nick" autocomplete="off"></form><div id="am-corpo" class="am-corpo"></div></div>
+  <div id="am-conversa" class="am-conversa" hidden>
+    <div class="cv-topo"><button id="cv-voltar" class="icone" type="button" aria-label="Voltar para a lista">‹</button><button id="cv-quem" class="cv-quem" type="button"></button><button id="cv-chamar" class="forte" type="button">Chamar</button></div>
+    <ol id="cv-lista" class="cv-lista" aria-live="polite"></ol>
+    <form id="cv-form" class="cv-form"><input id="cv-texto" maxlength="300" placeholder="Mensagem" aria-label="Mensagem" autocomplete="off" enterkeyhint="send"><button class="forte">Enviar</button></form>
+  </div>
+</aside>
+<div id="convite-meu" class="convite-meu" role="status" hidden><div><b id="cm-texto"></b><span id="cm-jogo"></span></div><b id="cm-tempo" aria-hidden="true"></b><button id="cm-cancelar" type="button">Cancelar</button></div>
+<dialog id="d-chamada" class="d-conta d-convite" aria-labelledby="ch-titulo"><span id="ch-av" class="avatar"></span><h2 id="ch-titulo" tabindex="-1"></h2><p id="ch-jogo" class="ct-jogo"></p><p id="ch-nota"></p><b id="ch-tempo" class="ch-tempo" role="timer"></b><div class="acoes"><button id="ch-entrar" class="forte" type="button">Entrar na mesa</button><button id="ch-nao" class="claro" type="button">Agora não</button></div></dialog>
+<dialog id="d-item" class="d-item" aria-labelledby="it-nome"></dialog>
+<dialog id="d-convidar" class="d-conta" aria-labelledby="cd-titulo"><form id="cd-form" class="e-form"><h2 id="cd-titulo"></h2><label>Jogo<select id="cd-modo"></select></label><label>Sala<select id="cd-sala"></select></label><p id="cd-nota" class="nota"></p><p id="cd-erro" class="f-erro" role="alert"></p><div class="acoes"><button id="cd-enviar" class="forte">Mandar convite</button><button id="cd-cancelar" class="claro" type="button">Cancelar</button></div></form></dialog>
+<dialog id="d-convite" class="d-conta d-convite" aria-labelledby="ct-titulo"><span id="cv-av" class="avatar"></span><h2 id="ct-titulo" tabindex="-1"></h2><p id="ct-jogo" class="ct-jogo"></p><p id="ct-nota"></p><div class="acoes"><button id="ct-aceitar" class="forte" type="button">Aceitar e jogar</button><button id="ct-recusar" class="claro" type="button">Agora não</button></div><small id="ct-mais"></small></dialog>
+<div id="aviso-conta" role="status" popover="manual"></div>
+<dialog id="d-suspensa" aria-labelledby="sus-titulo"><h2 id="sus-titulo">Conta suspensa</h2><p id="sus-texto"></p><form method="dialog" class="acoes"><button class="forte">Entendi</button></form></dialog>
+<dialog id="d-sair"><h2 id="sair-titulo"></h2><p id="sair-texto"></p><div class="acoes"><button id="sair-sim" class="forte">Sair da partida</button><form method="dialog"><button class="claro">Continuar jogando</button></form></div></dialog>
+<dialog id="regras">
+  <h2>Ajustes</h2>
+  <fieldset class="temas" id="temas"><legend>Tema</legend><label><input type="radio" name="tema" value="claro"><span>Branco</span></label><label><input type="radio" name="tema" value="escuro"><span>Preto</span></label><label><input type="radio" name="tema" value="auto"><span>Automático</span></label></fieldset>
+  <div class="opcao-som"><b>Sons</b><button class="icone bt-som" type="button"><svg><use href="#i-som"/></svg></button><input class="vol" type="range" min="0" max="100" step="5" aria-label="Volume dos sons"><output class="vol-n"></output></div>
+  <div class="opcao-som"><b>Música</b><button class="icone bt-musica" type="button"><svg><use href="#i-musica"/></svg></button><input class="vol-m" type="range" min="0" max="100" step="5" aria-label="Volume da música"><output class="vol-mn"></output></div>
+  <fieldset class="temas"><legend>Mesa de sinuca no celular</legend><label><input type="radio" name="mesa-celular" value="em-pe"><span>Em pé</span></label><label><input type="radio" name="mesa-celular" value="deitada"><span>Deitada</span></label></fieldset>
+  <label class="opcao"><input type="checkbox" id="quatro-cores"> Um naipe de cada cor (ouros azul, paus verde)</label>
+  <h2 id="regras-truco">Regras do truco</h2>
+  <p>Uma partida só. No paulista, vence quem chegar primeiro a 12 pontos. No mineiro, a 11. Cada mão tem 3 cartas e ganha quem fizer 2 rodadas.</p>
+  <p><b>Força das cartas:</b> 3, 2, A, K, J, Q, 7, 6, 5, 4. As manilhas ganham de todas.</p>
+  <p><b>Paulista:</b> a manilha é a carta seguinte à vira, na ordem paus, copas, espadas, ouros. A mão vale 1 e sobe para 3, 6, 9 e 12.</p>
+  <p><b>Mineiro:</b> manilhas fixas: 4 de paus, 7 de copas, ás de espadas, 7 de ouros. A mão vale 2 e sobe para 4, 8, 10 e 12.</p>
+  <p><b>Correr:</b> na sua vez, você pode largar a mão. O adversário leva o que ela vale.</p>
+  <p><b>Empate:</b> se a 1ª rodada empatar, decide a próxima. Se empatar depois, vence quem fez a 1ª. Três empates: ninguém pontua.</p>
+  <p><b>Mão de 11 (paulista):</b> quem tem 11 pontos vê as cartas e escolhe jogar ou correr, e ninguém pode trucar. Jogar vale 3 e correr dá 1. Em 11 a 11, as cartas ficam fechadas.</p>
+  <p><b>Mão de 10 (mineiro):</b> funciona igual, com quem tem 10 pontos. Jogar vale 4 e correr dá 2.</p>
+  <p><b>Tempo:</b> 20 segundos por jogada. Se acabar, o site joga sua primeira carta ou corre do pedido. Quem cair tem 60 segundos para voltar.</p>
+  <h2 id="regras-sinuca">Regras da sinuca</h2>
+  <p>Uma partida só. Para mirar, arraste na mesa ou pegue no taco e gire. Para tacar, puxe o taco para trás e solte.</p>
+  <p><b>Força:</b> com o taco puxado, o anel em volta da branca cresce e diminui sozinho. Pequeno e verde é fraca, médio e amarelo é média, grande e vermelho é forte. Vale a força do momento em que você solta, e a velocidade é igual para todos. Voltar o taco ao começo cancela.</p>
+  <p> Quem mata uma bola válida joga de novo. São 40 segundos por tacada: estourar o tempo é falta, e na terceira vez seguida perde a partida.</p>
+  <p><b>Efeito:</b> ponto para cima, a branca segue em frente depois de bater; para baixo, ela volta; para os lados, muda o ângulo na tabela.</p>
+  <p><b>Bola 8:</b> a primeira bola morta depois da saída define quem fica com as lisas (1 a 7) e as listradas (9 a 15). Limpe seu grupo e mate a 8. Matar a 8 antes da hora ou com falta perde. Na saída, a 8 volta para a mesa.</p>
+  <p><b>Bola 9:</b> acerte primeiro a menor bola da mesa. Quem matar a 9 em jogada válida vence.</p>
+  <p><b>Brasileira:</b> acerte primeiro a menor bola da mesa. Cada bola vale seu número. Outra bola que cair junto também pontua, mas volta. Falta dá 7 pontos ao adversário. No fim, vence quem tiver mais pontos.</p>
+  <p><b>Faltas:</b> derrubar a branca, não acertar nada ou acertar primeiro a bola errada. Na 8 e na 9, também é falta se nada cair e nenhuma bola tocar a tabela, e o adversário põe a branca onde quiser. Na brasileira, a branca só volta para a mão se cair.</p>
+  <h2>XP e ranking</h2>
+  <p>Partidas valendo fichas dão XP: quem vence leva o valor da sala e quem perde leva 20%. Treino não dá XP.</p>
+  <p><b>Mesma pessoa:</b> repetir o adversário no mesmo dia rende 100%, 70%, 45%, 25% e 10% do XP. Da 6ª partida em diante, nada.</p>
+  <p><b>Ranking:</b> truco e sinuca são separados e zeram todo mês. Os três primeiros de cada um ganham fichas, e os prêmios aparecem na página do Ranking. Seu XP total não se perde.</p>
+  <h2>Torneios</h2>
+  <p>Mata-mata: perdeu, saiu. Na sua vez o site chama, e você tem 90 segundos para entrar na mesa. Quem não entra perde.</p>
+  <p><b>Prêmio:</b> as inscrições vão para o campeão (70%) e o vice (30%). A taxa da casa é cobrada por cima: 7% da inscrição, 6% a partir de 200 fichas e 5% a partir de 500. Nos torneios grátis, quem paga o prêmio é a casa.</p>
+  <p><b>Cancelamento:</b> com menos de 4 pessoas, ou se o site cair no meio, a inscrição volta inteira. Você pode sair até a hora de começar.</p>
+  <form method="dialog"><button class="forte">Fechar</button></form>
+</dialog>
+<dialog id="pedido" class="pedido" aria-labelledby="pedido-titulo" aria-describedby="pedido-vale">
+  <div class="p-topo"><p id="pedido-quem"></p><h2 id="pedido-titulo" tabindex="-1"></h2><p id="pedido-vale"></p></div>
+  <div class="p-cartas"><div><span>Suas cartas</span><div id="pedido-cartas"></div></div><div id="pedido-vira"><span>Vira</span><div id="pedido-vira-carta"></div></div><div id="pedido-mesa"><span>Ele jogou</span><div id="pedido-mesa-carta"></div></div></div>
+  <div class="tempo"><i></i></div>
+  <div id="pedido-botoes" class="p-botoes"></div>
+</dialog>
+<main id="fim" class="fim" hidden>
+  <button class="icone bt-som som-fim" type="button"><svg><use href="#i-som"/></svg></button>
+  <a href="#inicio" class="logo" aria-label="Cai Dentro: página inicial"><img src="/img/logo.png" width="380" height="80" alt="Cai Dentro"></a>
+  <section class="f-cartaz"><p id="fim-modo"></p><h1 id="fim-titulo" tabindex="-1"></h1><p id="fim-texto"></p>
+    <div class="f-placar"><div><span id="fim-av-eu" class="avatar"></span>Você</div><b id="fim-placar"></b><button id="fim-jogador" type="button"><span id="fim-av-ele" class="avatar"></span><span id="fim-ele"></span></button></div><button id="fim-amigo" class="fim-amigo" type="button" hidden></button></section>
+  <div class="f-dados" id="fim-dados">
+    <section><h2>Fichas</h2><b id="fim-fichas"></b><p id="fim-fichas-nota"></p></section>
+    <section><h2>XP</h2><b id="fim-xp"></b><div class="barra"><i id="fim-barra"></i></div><p id="fim-xp-nota"></p></section>
+    <section><h2 id="fim-qual"></h2><b id="fim-pos"></b><p id="fim-pos-nota"></p></section>
+  </div>
+  <p id="fim-treino" class="f-treino">Era treino: nenhuma ficha mudou de mão, e treino não dá XP.</p>
+  <div class="f-botoes"><button id="fim-de-novo" class="forte">Jogar de novo</button><button id="fim-salas" class="claro">Trocar de sala</button><button id="fim-inicio" class="claro">Voltar ao início</button></div>
+</main>
+<section id="duelo" class="duelo" aria-labelledby="du-modo" hidden>
+  <header><h2 id="du-modo"></h2><p id="du-sala"></p></header>
+  <div class="du-lado du-eu"><span class="avatar" id="du-av-eu"></span><b id="du-eu"></b><span id="du-nivel-eu"></span></div>
+  <strong class="du-vs" aria-label="contra">VS</strong>
+  <div class="du-lado du-ele"><span class="avatar" id="du-av-ele"></span><b id="du-ele"></b><span id="du-nivel-ele"></span></div>
+  <footer><span id="du-rotulo"></span><b id="du-premio"></b><i class="du-barra"><i id="du-tempo"></i></i></footer>
+</section>
+<div id="erro" role="alert" hidden></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
